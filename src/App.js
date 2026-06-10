@@ -1,24 +1,16 @@
-import logo from './logo.svg';
 import './App.css';
+import { useState } from 'react';
+import AppShell from './components/AppShell';
+import BusinessSearch from './components/BusinessSearch';
+import ClinicSearch from './components/ClinicSearch';
 
 function App() {
+  const [activePage, setActivePage] = useState('clinics');
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AppShell activePage={activePage} onPageChange={setActivePage}>
+      {activePage === 'clinics' ? <ClinicSearch /> : <BusinessSearch />}
+    </AppShell>
   );
 }
 
